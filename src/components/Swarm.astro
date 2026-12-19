@@ -1,0 +1,23 @@
+---
+// Copal's picture: a swarm of agents, one flagged, watched from outside. Drawn at build time.
+let s = 11;
+const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const f = (n: number) => n.toFixed(1);
+let w = `<ellipse cx="240" cy="200" rx="226" ry="186" fill="none" stroke="#1d3024" stroke-dasharray="3 6"/><ellipse cx="240" cy="200" rx="200" ry="164" fill="none" stroke="#2f9e52" stroke-opacity=".5"/>`;
+const ag = Array.from({ length: 16 }, () => { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 130; return { x: 240 + d * Math.cos(a) * 1.15, y: 200 + d * Math.sin(a) }; });
+const bad = 5;
+ag.forEach((p, i) => ag.forEach((q, j) => {
+  if (j > i && Math.hypot(p.x - q.x, p.y - q.y) < 95) {
+    const hot = i === bad || j === bad;
+    w += `<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}" stroke="${hot ? "#e0b44c" : "#2f9e52"}" stroke-opacity="${hot ? 0.6 : 0.3}"/>`;
+  }
+}));
+ag.forEach((p, i) => {
+  w += i === bad
+    ? `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="20" fill="none" stroke="#e0b44c" stroke-width="1.5"/><circle cx="${f(p.x)}" cy="${f(p.y)}" r="7" fill="#e0b44c"/>`
+    : `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="6" fill="#0f1a12" stroke="#3dd968" stroke-width="1.5"/>`;
+});
+w += `<text x="${f(ag[bad].x)}" y="${f(ag[bad].y - 28)}" fill="#e0b44c" font-family="Geist Mono,monospace" font-size="13" text-anchor="middle">flagged</text>`;
+w += `<text x="240" y="392" fill="#7f9c88" font-family="Geist Mono,monospace" font-size="13" text-anchor="middle">watched from outside</text>`;
+---
+<svg class="swarm" viewBox="0 0 480 400" role="img" aria-label="A swarm of agents linked to each other, one flagged in amber, watched from outside by a ring" set:html={w} />

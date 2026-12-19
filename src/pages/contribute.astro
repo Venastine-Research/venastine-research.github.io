@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+const repo = "https://github.com/YahyaHammad/Venastine-Research-Harness";
+const ways = [
+  {
+    h: "Contribute code",
+    p: "The harness is open source under Apache-2.0, and most of it was shaped by findings filed, measured and fixed in the open.",
+    ticks: ["Fork it and keep each change focused.", "Keep the test suite green. It runs offline and needs no API keys.", "Sign off your commits and say what changed and why."],
+    cta: ["Read the contributing guide", `${repo}/blob/main/docs/CONTRIBUTING.md`],
+  },
+  {
+    h: "Bring your field",
+    p: "We plan research suites for each discipline: the tools, agents, skills and simulators a field needs, built with researchers who work in it.",
+    ticks: ["Tell us what your work needs that general tools miss.", "Help decide what a suite for your field should hold.", "Narrow fields are welcome."],
+    cta: ["Talk to us on LinkedIn", "https://www.linkedin.com/company/venastine-research/"],
+  },
+  {
+    h: "Run it and tell us",
+    p: "Put the harness on your own questions and compare it with a plain agent given the same model, tools and budget.",
+    ticks: ["Run a study on your own case file.", "Share what you find, good or bad.", "Results that disagree with ours are the most useful kind."],
+    cta: ["How studies work", `${repo}/blob/main/docs/STUDIES.md`],
+  },
+];
+---
+<Base title="Contribute · Venastine Research" description="Ways to contribute to Venastine Research: code for the open-source harness, research suites for your field, and studies of how it performs on your questions." current="contribute">
+<section class="page-head band"><div class="wrap">
+  <div class="kick">Contribute</div>
+  <h1>Build it with us</h1>
+  <p class="lead">There are three ways in. Each one hands you to the place where the work happens, so the steps stay in one place and stay current.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="grid3">
+    {ways.map((w) => (
+      <div class="way">
+        <h3>{w.h}</h3>
+        <p>{w.p}</p>
+        <ul class="ticks">{w.ticks.map((t) => <li>{t}</li>)}</ul>
+        <a class="btn go" href={w.cta[1]}>{w.cta[0]}</a>
+      </div>
+    ))}
+  </div>
+</div></section>
+
+<section class="band princ"><div class="wrap">
+  <div class="note">
+    <div><h3>Found a security problem?</h3><p>Please don't open a public issue. The harness's <a href={`${repo}/blob/main/docs/SECURITY.md`}>security policy</a> gives a private way to report it, and what to expect after you do.</p></div>
+    <div><h3>What's open today</h3><p>The Venastine Research Harness is open for contributions. Copal and Vigil aren't yet. Follow us on LinkedIn to hear when they are.</p></div>
+  </div>
+</div></section>
+</Base>
