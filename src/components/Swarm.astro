@@ -20,4 +20,7 @@ ag.forEach((p, i) => {
 w += `<text x="${f(ag[bad].x)}" y="${f(ag[bad].y - 28)}" fill="#e0b44c" font-family="Geist Mono,monospace" font-size="13" text-anchor="middle">flagged</text>`;
 w += `<text x="240" y="392" fill="#7f9c88" font-family="Geist Mono,monospace" font-size="13" text-anchor="middle">watched from outside</text>`;
 ---
-<svg class="swarm" viewBox="0 0 480 400" role="img" aria-label="A swarm of agents linked to each other, one flagged in amber, watched from outside by a ring" set:html={w} />
+<div class="swarm-wrap">
+<svg class="swarm" id="swarm" viewBox="0 0 480 400" role="img" aria-label="A swarm of agents linked to each other, one flagged in amber, watched from outside by a ring" set:html={w} />
+<div class="cap" id="swarm-phase" aria-live="off">A swarm of agents, watched from outside.</div>
+</div>

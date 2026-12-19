@@ -40,7 +40,8 @@ pre,.scroll{overflow-x:auto}
 .hero .lede{font-size:clamp(18px,1.6vw,21px);margin:28px 0 32px;max-width:34em}
 .scope{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:end}
 .scope svg{width:100%;height:100%;display:block;overflow:visible}
-.sweep{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(from 0deg,rgba(61,217,104,.22),rgba(61,217,104,0) 18%,transparent 100%);animation:spin 9s linear infinite;pointer-events:none}
+.sweep{position:absolute;inset:6%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 82%,rgba(61,217,104,0) 82%,rgba(61,217,104,.22) 100%);animation:spin 9s linear infinite;pointer-events:none}
+.live .sweep{display:none}
 @keyframes spin{to{transform:rotate(1turn)}}
 .cap{font-size:13px;color:var(--faint);text-align:right;margin-top:6px}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.scope{justify-self:center;max-width:440px}.cap{text-align:center}}
@@ -117,3 +118,16 @@ footer .fine a{text-decoration:underline}
 .small{font-size:14px;margin-top:14px}
 .pipe b{font-weight:500}
 .next .body .lead{margin-bottom:0}
+
+/* motion (public/motion.js): pipeline signal and captions */
+.swarm-wrap{justify-self:center;width:100%;max-width:480px}
+.copal .cap{text-align:center}
+.cap{min-height:1.6em}
+.pipe li{transition:color .3s}
+.pipe li::before{transition:transform .25s,box-shadow .25s,background .25s}
+.pipe li.on::before{transform:scale(1.7);box-shadow:0 0 16px rgba(125,255,176,.95);background:var(--mint)}
+.pipe li.code.on::before{background:var(--amber);box-shadow:0 0 16px rgba(224,180,76,.9)}
+.pipe li.on b{color:var(--head)}
+.pipe li.on .t{color:var(--mint)}
+.pipe li.code.on .t{color:var(--amber)}
+.live #scope,.live #swarm{touch-action:manipulation}

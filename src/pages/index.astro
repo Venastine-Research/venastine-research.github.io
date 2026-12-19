@@ -66,7 +66,7 @@ const principles = [
       </div>
     </div>
     <div>
-      <ol class="pipe" aria-label="The research pipeline">
+      <ol class="pipe" id="pipe" aria-label="The research pipeline">
         {pipe.map(([n, s, w, code]) => <li class={code ? "code" : undefined}><span class="n">{n}</span><span><b>{s}</b> <span class="w">{w}</span></span><span class="t">{code ? "code" : "model"}</span></li>)}
       </ol>
       <p class="muted small">Amber rings mark stages that are ordinary code. The step that decides how confident to be is a formula, not the model's opinion of its own work.</p>
@@ -112,4 +112,5 @@ const principles = [
   </div>
   <a class="btn go" href="/contribute/">Ways to contribute</a>
 </div></section>
+<script is:inline src="/motion.js" defer></script>
 </Base>
