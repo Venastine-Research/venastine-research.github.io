@@ -25,9 +25,12 @@ source must be **GitHub Actions**.
 - `src/styles/global.css`: colours, type and layout.
 - `public/fonts/`: Duskwalkers, with its licence beside it.
 
-The site ships one small script (`public/copy.js`, the Copy buttons) and a
-Content-Security-Policy that forbids inline scripts and styles, so keep styles
-in `global.css` and scripts in files.
+The site ships two scripts, `public/copy.js` (the Copy buttons) and
+`public/motion.js` (the home page animations), and a Content-Security-Policy
+that forbids inline scripts and styles, so keep styles in `global.css` and
+scripts in files. The drawings are rendered at build time, and `motion.js`
+animates them when it runs; without it, or when a visitor asks for reduced
+motion, the build-time drawings stay as they are.
 
 A blog and docs can be added later as Astro content collections, or docs with
 Starlight under `/docs`.

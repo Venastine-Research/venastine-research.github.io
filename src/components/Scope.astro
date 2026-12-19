@@ -36,5 +36,5 @@ o += `<circle cx="300" cy="300" r="20" fill="#060d08" stroke="#7dffb0" stroke-wi
 const lab: [number, number, string, string][] = [[300, 262, "question", "#7dffb0"], [366, 240, "HIGH", "#3dd968"], [452, 322, "MEDIUM", "#2f9e52"], [82, 270, "LOW", "#e0b44c"], [240, 580, "UNVERIFIED", "#7f9c88"], [490, 65, "source", "#8aa894"]];
 for (const [x, y, t, c] of lab) o += `<text x="${x}" y="${y}" fill="${c}" font-family="Geist Mono,monospace" font-size="13" text-anchor="middle">${t}</text>`;
 ---
-<div class="scope"><div class="sweep"></div><svg viewBox="0 0 600 600" role="img" aria-label="A research run drawn as a scope: claims in rings around the question, lit by confidence tier, linked to their sources" set:html={o} /></div>
-<div class="cap">One research run, drawn: claims ringed around the question, lit by tier.</div>
+<div class="scope"><div class="sweep"></div><svg id="scope" viewBox="0 0 600 600" role="img" aria-label="A research run drawn as a scope: claims in rings around the question, lit by confidence tier, linked to their sources" set:html={o} /></div>
+<div class="cap" id="scope-phase" aria-live="off">One research run, drawn: claims ringed around the question, lit by tier.</div>
