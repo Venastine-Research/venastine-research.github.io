@@ -1,0 +1,115 @@
+---
+import Base from "../layouts/Base.astro";
+import Scope from "../components/Scope.astro";
+import Swarm from "../components/Swarm.astro";
+
+const repo = "https://github.com/YahyaHammad/Venastine-Research-Harness";
+const hf = "https://huggingface.co/spaces/SolenopsisCampo/VenastineHarnessDemo";
+const ms = "https://www.modelscope.ai/studios/Venastine-Research/VenastineHarnessDemo";
+
+// The research pipeline as the harness README describes it. code = no model call.
+const pipe = [
+  ["0", "Plan", "what needs establishing", false],
+  ["1", "Generate", "the first full answer", false],
+  ["2", "Extract", "checkable claims", false],
+  ["3a", "Ground", "each claim against sources", false],
+  ["3b", "Critique", "attack each claim", false],
+  ["3c", "Completeness", "what was never addressed", false],
+  ["4", "Assumptions", "what was never stated", false],
+  ["5", "Tier", "score every claim", true],
+  ["6a", "Revise", "only the flagged claims", false],
+  ["6b", "Re-validate", "ground and critique again", false],
+  ["6c", "Annotate", "label claims with tiers", true],
+  ["Final", "Synthesise", "the report, from tiered claims", false],
+] as const;
+
+const figs = [
+  ["10", "passes in every research run"],
+  ["6", "stages that make no model call"],
+  ["3", "provider families: Anthropic, OpenAI-compatible, Gemini"],
+];
+
+const principles = [
+  ["Evidence over confidence", "We would rather show which claims were checked, what the critique found and which assumptions went unstated than ask you to trust a fluent answer."],
+  ["Security first, by default", "We treat every web page, file and tool output as untrusted, and we build the guardrails in code, outside the model, where a prompt cannot argue with them."],
+  ["Open, and measured", "Our tools are open source, and changes to them are judged by studies with blind grading and held-out cases, not by how a demo feels."],
+];
+---
+<Base title="Venastine Research" description="Venastine Research is an independent lab building open, security-first tools for AI-assisted research, starting with the Venastine Research Harness.">
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1>Research agents that show you their evidence</h1>
+    <p class="lede">Venastine Research is an independent lab building open, security-first tools for AI-assisted research. Our agents check their own claims, say how sure they are by a formula you can read, and assume every page they read may be trying to steer them.</p>
+    <div class="row">
+      <a class="btn go" href="#harness">Explore the harness</a>
+      <a class="btn" href={hf}>Try the demo</a>
+    </div>
+  </div>
+  <div><Scope /></div>
+</div></section>
+
+<section class="harness band" id="harness"><div class="wrap">
+  <div class="kick">Available now · open source</div>
+  <h2>Venastine Research Harness</h2>
+  <p class="lead">An agentic harness built from scratch, with no agent framework underneath. Use it as a tool-using assistant, or hand it a question and a ten-pass pipeline writes an answer, then fact-checks, critiques and scores every claim before it reaches you.</p>
+  <div class="hgrid">
+    <div>
+      <p>The design premise is simple: a model's confidence is not evidence. Each pass runs in its own fresh conversation and hands the next one distilled findings, never its argument, so no stage can be talked into agreeing with the last.</p>
+      <p>Every claim leaves with a tier, a score and the breakdown that produced it. A claim with no source behind it stays unverified, however sure the model sounded.</p>
+      <div class="figs">{figs.map(([n, t]) => <div><b>{n}</b><span>{t}</span></div>)}</div>
+      <p class="muted">Runs in your terminal or in the browser. Shell, file and network access are classified and approved, with hardened presets, a sandboxed container and an encrypted key store. Apache-2.0.</p>
+      <div class="install"><code id="cmd">npm install -g @yahyahammad/venastine</code><button class="btn" type="button" data-copy="#cmd">Copy</button></div>
+      <div class="row gap-top">
+        <a class="btn go" href={repo}>View on GitHub</a>
+        <a class="btn" href={hf}>Hugging Face demo</a>
+        <a class="btn" href={ms}>ModelScope demo</a>
+      </div>
+    </div>
+    <div>
+      <ol class="pipe" aria-label="The research pipeline">
+        {pipe.map(([n, s, w, code]) => <li class={code ? "code" : undefined}><span class="n">{n}</span><span><b>{s}</b> <span class="w">{w}</span></span><span class="t">{code ? "code" : "model"}</span></li>)}
+      </ol>
+      <p class="muted small">Amber rings mark stages that are ordinary code. The step that decides how confident to be is a formula, not the model's opinion of its own work.</p>
+    </div>
+  </div>
+
+  <article class="next" id="vigil">
+    <div class="side">
+      <div><div class="kick amber">Where Venastine is heading</div><h3>Vigil</h3></div>
+      <span class="tag">In research · codename</span>
+    </div>
+    <div class="body">
+      <p class="lead">Today the harness answers when asked. Vigil is the direction we are taking it: a lab agent that keeps working between your sessions, the way a colleague would, and comes back with something worth your time.</p>
+      <ul>
+        <li>Stays running as a quiet, durable process instead of a window you have to keep open.</li>
+        <li>Designs experiments, runs them on the compute you already use, and audits its own results before it reports them.</li>
+        <li>Built on controls that still hold when nobody is watching, because an agent that works alone reads the most untrusted text.</li>
+      </ul>
+    </div>
+  </article>
+</div></section>
+
+<section class="copal band" id="copal"><div class="wrap cgrid">
+  <div>
+    <div class="kick amber">Coming soon</div>
+    <h2>Copal</h2>
+    <p class="lead">Security monitoring for teams of AI agents.</p>
+    <p>An agent that has been quietly hijacked by something it read can do real damage without ever breaking a rule: every action stays inside its permissions. When many agents work together, that harm hides in ordinary traffic.</p>
+    <p>Copal watches agent swarms from the outside. It aims to make what each agent did accountable and recoverable, so a compromised agent is caught and its work undone before it spreads.</p>
+  </div>
+  <Swarm />
+</div></section>
+
+<section class="princ band" id="principles"><div class="wrap">
+  <h2>How we work</h2>
+  <div class="grid3">{principles.map(([h, p]) => <div><h3>{h}</h3><p>{p}</p></div>)}</div>
+</div></section>
+
+<section class="teaser band"><div class="wrap">
+  <div>
+    <h2>Build it with us</h2>
+    <p class="lead">Contribute code to the harness, bring your field to a research suite, or run it on your own questions and tell us what you find.</p>
+  </div>
+  <a class="btn go" href="/contribute/">Ways to contribute</a>
+</div></section>
+</Base>

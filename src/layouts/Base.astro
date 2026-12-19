@@ -1,0 +1,63 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource/geist-mono/400.css";
+import "../styles/global.css";
+
+interface Props { title: string; description: string; current?: "home" | "contribute" }
+const { title, description, current = "home" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = current === "home" ? "" : "/";
+const nav = [
+  ["Harness", `${home}#harness`],
+  ["Vigil", `${home}#vigil`],
+  ["Copal", `${home}#copal`],
+  ["Contribute", "/contribute/"],
+];
+const out = [
+  ["GitHub", "https://github.com/Venastine-Research"],
+  ["Hugging Face", "https://huggingface.co/Venastine-Research"],
+  ["ModelScope", "https://www.modelscope.ai/organization/Venastine-Research"],
+  ["LinkedIn", "https://www.linkedin.com/company/venastine-research/"],
+];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060d08">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Duskwalkers-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Venastine Research">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+  <a class="mark" href="/">Venastine Research</a>
+  <nav class="links" aria-label="Site">
+    {nav.map(([label, href]) => <a href={href} aria-current={label === "Contribute" && current === "contribute" ? "page" : undefined}>{label}</a>)}
+  </nav>
+  <a class="btn" href="https://github.com/Venastine-Research">GitHub</a>
+</div></header>
+<main id="main"><slot /></main>
+<footer><div class="wrap">
+  <div><div class="mark">Venastine Research</div><p class="tagline">Open, security-first tools for AI-assisted research.</p></div>
+  <nav class="links" aria-label="Elsewhere">
+    {out.map(([label, href]) => <a href={href} rel="noopener">{label}</a>)}
+    <a href="/contribute/">Contribute</a>
+  </nav>
+  <p class="fine">Headings are set in Duskwalkers, our own display typeface, under the <a href="/fonts/OFL.txt">SIL Open Font License 1.1</a>. Body text is set in Geist.</p>
+</div></footer>
+<script is:inline src="/copy.js" defer></script>
+</body>
+</html>

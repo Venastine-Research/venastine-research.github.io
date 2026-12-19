@@ -1,0 +1,40 @@
+---
+// A research run drawn as a scope: claims ringed around the question by tier,
+// linked to sources. Drawn at build time from a fixed seed, so no script ships.
+let s = 7;
+const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const C: Record<string, string> = { H: "#3dd968", M: "#2f9e52", L: "#e0b44c", U: "#4d6655" };
+const f = (n: number) => n.toFixed(1);
+let o = "";
+for (const rad of [70, 140, 210, 280]) o += `<circle cx="300" cy="300" r="${rad}" fill="none" stroke="#1d3024"/>`;
+for (let a = 0; a < 360; a += 5) {
+  const big = a % 30 === 0, t = (a * Math.PI) / 180, r1 = big ? 286 : 290;
+  o += `<line x1="${f(300 + r1 * Math.cos(t))}" y1="${f(300 + r1 * Math.sin(t))}" x2="${f(300 + 296 * Math.cos(t))}" y2="${f(300 + 296 * Math.sin(t))}" stroke="${big ? "#2f9e52" : "#1d3024"}"/>`;
+}
+o += `<line x1="300" y1="8" x2="300" y2="592" stroke="#13241a"/><line x1="8" y1="300" x2="592" y2="300" stroke="#13241a"/>`;
+const tiers = "HHHHHMMMMMMLLLLUUU".split("");
+const pts = tiers.map((t, i) => {
+  const ring = t === "H" ? 1 : t === "M" ? 2 : t === "L" ? 3 : 3.6;
+  const a = (i / tiers.length) * Math.PI * 2 + r() * 0.5;
+  const rad = ring * 70 + (r() - 0.5) * 30;
+  return { x: 300 + rad * Math.cos(a), y: 300 + rad * Math.sin(a), t };
+});
+const src = Array.from({ length: 9 }, () => { const a = r() * Math.PI * 2, rad = 150 + r() * 120; return { x: 300 + rad * Math.cos(a), y: 300 + rad * Math.sin(a) }; });
+for (const p of pts) {
+  if (p.t === "U") continue;
+  const near = [...src].sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)).slice(0, p.t === "H" ? 2 : 1);
+  for (const q of near) o += `<line x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}" stroke="${C[p.t]}" stroke-opacity=".35"/>`;
+  o += `<line x1="300" y1="300" x2="${f(p.x)}" y2="${f(p.y)}" stroke="#1d3024"/>`;
+}
+for (const q of src) o += `<rect x="${f(q.x - 4)}" y="${f(q.y - 4)}" width="8" height="8" fill="none" stroke="#8aa894" transform="rotate(45 ${f(q.x)} ${f(q.y)})"/>`;
+for (const p of pts) {
+  o += p.t === "U"
+    ? `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="5" fill="#060d08" stroke="${C.U}" stroke-width="1.5" stroke-dasharray="2 2"/>`
+    : `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${p.t === "H" ? 14 : 11}" fill="${C[p.t]}" fill-opacity=".14"/><circle cx="${f(p.x)}" cy="${f(p.y)}" r="${p.t === "H" ? 6 : 5}" fill="${C[p.t]}"/>`;
+}
+o += `<circle cx="300" cy="300" r="20" fill="#060d08" stroke="#7dffb0" stroke-width="1.5"/><circle cx="300" cy="300" r="5" fill="#7dffb0"/>`;
+const lab: [number, number, string, string][] = [[300, 262, "question", "#7dffb0"], [366, 240, "HIGH", "#3dd968"], [452, 322, "MEDIUM", "#2f9e52"], [82, 270, "LOW", "#e0b44c"], [240, 580, "UNVERIFIED", "#7f9c88"], [490, 65, "source", "#8aa894"]];
+for (const [x, y, t, c] of lab) o += `<text x="${x}" y="${y}" fill="${c}" font-family="Geist Mono,monospace" font-size="13" text-anchor="middle">${t}</text>`;
+---
+<div class="scope"><div class="sweep"></div><svg viewBox="0 0 600 600" role="img" aria-label="A research run drawn as a scope: claims in rings around the question, lit by confidence tier, linked to their sources" set:html={o} /></div>
+<div class="cap">One research run, drawn: claims ringed around the question, lit by tier.</div>
