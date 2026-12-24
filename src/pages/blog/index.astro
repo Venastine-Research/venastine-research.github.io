@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import { posts, readingMinutes, fmtDate } from "../../lib/posts";
+const list = await posts();
+---
+<Base title="Blog · Venastine Research" description="Notes from Venastine Research: what we build, what breaks when we test it, and what we learn." current="blog">
+<section class="page-head band"><div class="wrap">
+  <div class="kick">Blog</div>
+  <h1>Notes from the lab</h1>
+  <p class="lead">What we build, what breaks when we test it, and what we learn along the way.</p>
+  <p class="muted small"><a href="/rss.xml">Follow by RSS</a></p>
+</div></section>
+<section class="band"><div class="wrap">
+  {list.length === 0 && <p class="muted">The first post is on its way.</p>}
+  <ol class="posts">
+    {list.map((p) => (
+      <li>
+        <a class="post-card" href={`/blog/${p.id}/`}>
+          <span class="meta"><time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time> · {readingMinutes(p)} min read{p.data.draft && <span class="draft">Draft</span>}</span>
+          <h2>{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          {p.data.tags.length > 0 && <span class="tags">{p.data.tags.map((t) => <span>{t}</span>)}</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+</div></section>
+</Base>

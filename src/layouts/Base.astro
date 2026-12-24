@@ -2,15 +2,19 @@
 import "@fontsource-variable/geist";
 import "@fontsource/geist-mono/400.css";
 import "../styles/global.css";
+import { posts } from "../lib/posts";
 
-interface Props { title: string; description: string; current?: "home" | "contribute" }
-const { title, description, current = "home" } = Astro.props;
+interface Props { title: string; description: string; current?: "home" | "contribute" | "blog"; type?: "website" | "article" }
+const { title, description, current = "home", type = "website" } = Astro.props;
+// The Blog link appears once there is a post the live site would show (drafts count only in previews).
+const hasBlog = (await posts()).length > 0;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = current === "home" ? "" : "/";
 const nav = [
   ["Harness", `${home}#harness`],
   ["Vigil", `${home}#vigil`],
   ["Copal", `${home}#copal`],
+  ...(hasBlog ? [["Blog", "/blog/"]] : []),
   ["Contribute", "/contribute/"],
 ];
 const out = [
@@ -34,7 +38,8 @@ const out = [
 <link rel="canonical" href={canonical}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Duskwalkers-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<meta property="og:type" content="website">
+<meta property="og:type" content={type}>
+{hasBlog && <link rel="alternate" type="application/rss+xml" title="Venastine Research blog" href="/rss.xml">}
 <meta property="og:site_name" content="Venastine Research">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
@@ -45,7 +50,7 @@ const out = [
 <header class="top"><div class="in">
   <a class="mark" href="/">Venastine Research</a>
   <nav class="links" aria-label="Site">
-    {nav.map(([label, href]) => <a href={href} aria-current={label === "Contribute" && current === "contribute" ? "page" : undefined}>{label}</a>)}
+    {nav.map(([label, href]) => <a href={href} aria-current={(label === "Contribute" && current === "contribute") || (label === "Blog" && current === "blog") ? "page" : undefined}>{label}</a>)}
   </nav>
   <a class="btn" href="https://github.com/Venastine-Research">GitHub</a>
 </div></header>
@@ -54,6 +59,7 @@ const out = [
   <div><div class="mark">Venastine Research</div><p class="tagline">Open, security-first tools for AI-assisted research.</p></div>
   <nav class="links" aria-label="Elsewhere">
     {out.map(([label, href]) => <a href={href} rel="noopener">{label}</a>)}
+    {hasBlog && <a href="/blog/">Blog</a>}
     <a href="/contribute/">Contribute</a>
   </nav>
   <p class="fine">Headings are set in Duskwalkers, our own display typeface, under the <a href="/fonts/OFL.txt">SIL Open Font License 1.1</a>. Body text is set in Geist.</p>
