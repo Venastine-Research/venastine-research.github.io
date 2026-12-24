@@ -32,8 +32,29 @@ scripts in files. The drawings are rendered at build time, and `motion.js`
 animates them when it runs; without it, or when a visitor asks for reduced
 motion, the build-time drawings stay as they are.
 
-A blog and docs can be added later as Astro content collections, or docs with
-Starlight under `/docs`.
+## Writing a post
+
+Blog posts live in `src/content/blog/`, one Markdown file per post.
+
+1. Copy `src/content/blog/_template.md` to `src/content/blog/<slug>/index.md`
+   (or `<slug>.md` if the post has no pictures). The slug becomes the address,
+   `/blog/<slug>/`.
+2. Fill in the front matter at the top: `title`, `description`, `date`, and
+   `tags`. `author` defaults to Yahya Hammad.
+3. Write in Markdown. Put pictures in the post's folder and link them as
+   `![what it shows](./picture.png)`; they are resized when the site is built.
+4. Keep `draft: true` while you work. `npm run dev` shows drafts with a Draft
+   label, and the live site never does. Set `draft: false` and merge to publish.
+
+The Blog link in the navigation and the RSS feed at `/rss.xml` appear once at
+least one post is not a draft. Code blocks are highlighted with Prism at build
+time, so posts need no script and the CSP stays strict. Embeds from other sites
+(videos, tweets) are blocked by the CSP; link to them instead.
+
+`src/content/blog/sample-post/` is a draft that shows every kind of formatting.
+Delete it once a real post exists.
+
+Docs can be added later, for example with Starlight under `/docs`.
 
 ## Licence
 

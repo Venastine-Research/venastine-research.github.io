@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { render } from "astro:content";
+import { posts, readingMinutes, fmtDate, type Post } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  return (await posts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={`${d.title} · Venastine Research`} description={d.description} current="blog" type="article">
+<article class="post band"><div class="wrap narrow">
+  <a class="back" href="/blog/">← All posts</a>
+  {d.draft && <p class="draft-note">Draft: this post only shows in previews and is not on the live site.</p>}
+  <h1>{d.title}</h1>
+  <p class="meta">
+    {d.author} · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+    {d.updated && <> · updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}
+    · {readingMinutes(post)} min read
+  </p>
+  <div class="prose"><Content /></div>
+  <footer class="post-foot">
+    {d.tags.length > 0 && <p class="tags">{d.tags.map((t) => <span>{t}</span>)}</p>}
+    <p>Questions or corrections? Open an issue on <a href="https://github.com/YahyaHammad/Venastine-Research-Harness/issues">GitHub</a> or message us on <a href="https://www.linkedin.com/company/venastine-research/">LinkedIn</a>.</p>
+    <a class="btn" href="/blog/">All posts</a>
+  </footer>
+</div></article>
+</Base>
